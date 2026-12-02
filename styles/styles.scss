@@ -1,0 +1,34 @@
+@use "uswds-core" as * with (
+  $theme-show-compile-warnings: false,
+  $theme-show-notifications: false,
+  $theme-font-path: "../uswds/fonts",
+  $theme-image-path: "../uswds/img"
+);
+@forward "uswds";
+// Councils.gov presentation exception: preserve the existing exact utility
+// sizes and component treatment until computed/screenshot parity proves that
+// individual rules are redundant. Do not clean up these files incidentally.
+@use "../src/styles/variables.css";
+@use "../src/styles/global" with ($site-icon-path: "../img/usa-icons");
+
+// Grid/display utility classes must not override native visibility state.
+[data-result-index][hidden],
+[data-filter-sidebar][hidden],
+[data-empty-results][hidden] { display: none !important; }
+
+// Astro's precompiled USWDS utility rounds thirds to four decimal places.
+// Match that geometry for resource cards rather than shifting text rasterization
+// when the preset recompiles the same USWDS version with higher precision.
+@media (min-width: 64rem) {
+  [data-listing="resources"] .resource-cards-grid > .desktop\:grid-col-4 { width: 33.3333%; }
+}
+
+// Owner-approved accessibility correction: retain desktop pagination and let
+// its controls wrap instead of stretching the resource grid on narrow screens.
+@media (max-width: 30rem) {
+  [data-listing] .sidebar-layout__main { min-width: 0; }
+  [data-listing] [data-pagination] { max-width: 100%; min-width: 0; }
+  [data-listing] .usa-pagination { max-width: 100%; }
+  [data-listing] .usa-pagination__list { flex-wrap: wrap; justify-content: center; }
+  [data-listing] .usa-pagination__arrow { min-width: 0; width: auto; }
+}

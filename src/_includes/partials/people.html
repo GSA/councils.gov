@@ -1,0 +1,6 @@
+{% if councilPage.intro and councilPage.intro != '' %}<div class="usa-intro usa-prose margin-top-0 margin-bottom-4">{{ councilPage.intro | introMarkdown }}</div>{% endif %}
+{% if councilPage.leaders.size > 0 %}<h2 class="margin-top-4">Leadership</h2><div class="grid-row grid-gap margin-top-2 leadership-grid">{% for person in councilPage.leaders %}<div class="tablet:grid-col-12 desktop:grid-col-6">{% include "partials/person-card.html" %}</div>{% endfor %}</div>{% endif %}
+{% if councilPage.coChairs.size > 0 %}<h2 class="margin-top-4">Co-Chairs</h2><div class="grid-row grid-gap margin-top-2 members-grid">{% for person in councilPage.coChairs %}<div class="tablet:grid-col-6 desktop:grid-col-4">{% include "partials/person-card.html" %}</div>{% endfor %}</div>{% endif %}
+<h2 class="margin-top-4">Members</h2>
+{% if councilPage.membersIntro and councilPage.membersIntro != '' %}<div class="usa-intro usa-prose margin-top-0 margin-bottom-4">{{ councilPage.membersIntro | introMarkdown }}</div>{% endif %}
+{% if councilPage.members.size > 0 %}<div class="members-grid margin-top-2">{% for person in councilPage.members %}{% include "partials/person-card.html" %}{% endfor %}</div>{% endif %}

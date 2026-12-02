@@ -1,0 +1,6 @@
+<section class="council-hero usa-section padding-y-3" style="--council-waves-url:url({{ '/assets/img/backgrounds/waves_2.svg' | deploymentUrl }})">
+  <div class="grid-container"><div class="grid-row grid-gap sidebar-layout{% unless councilPage.logoPath %} council-hero__row--no-logo{% endunless %}">
+    {% if councilPage.logoPath %}<div class="sidebar-layout__sidebar"><div class="council-hero__logo-container{% if councilPage.logoAspect == 'square' %} council-hero__logo-container--square{% endif %}"><img src="{{ councilPage.logoPath | escape }}" alt="{{ councilPage.logoAlt | escape }}" class="{{ councilPage.logoClass | escape }}"></div></div>{% endif %}
+    <div class="sidebar-layout__main flex-justify-center{% unless councilPage.logoPath %} council-hero__main--no-logo{% endunless %}"><div class="council-hero__content"><p class="council-hero__brow">{{ councilPage.councilName | escape }}</p><h1 class="council-hero__title">{{ councilPage.heading | escape }}</h1></div></div>
+  </div></div>
+</section>

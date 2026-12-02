@@ -1,0 +1,29 @@
+---
+layout: layouts/base.html
+currentPage: news-events
+pagination:
+  data: articlePages
+  size: 1
+  alias: article
+eleventyComputed:
+  permalink: "{{ article.permalink }}"
+  title: "{{ article.pageTitle }}"
+  image: "{{ article.thumbnail }}"
+---
+<main id="main-content">
+  <nav class="council-breadcrumb" aria-label="Breadcrumb"><ol class="usa-breadcrumb__list"> <li class="usa-breadcrumb__list-item"> <a href="/" class="usa-breadcrumb__link"> <span>Home</span> </a> </li> <li class="usa-breadcrumb__list-item"> <a href="/news-events/" class="usa-breadcrumb__link"> <span>News &amp; Events</span> </a> </li> </ol></nav>
+  <section class="usa-hero resources-hero" aria-label="{% if article.kind == 'event' %}Event{% else %}News{% endif %}" style="--hero-waves-url:url({{ '/assets/img/backgrounds/waves_2.svg' | deploymentUrl }})"><div class="grid-container"><h1>{{ article.title | escape }}</h1></div></section>
+  <article class="grid-container padding-top-4 usa-section"><div class="grid-row grid-gap grid-gap-6"><div class="{% if article.related.size > 0 %}tablet:grid-col-9{% else %}tablet:grid-col-12{% endif %}">
+    {% if article.thumbnail and article.thumbnail != '' %}<figure class="news-item-thumbnail margin-x-0 margin-y-2"><img src="{{ article.thumbnail | escape }}" alt="{{ article.thumbnailAlt | escape }}">{% if article.caption and article.caption != '' %}<figcaption class="font-sans-3xs text-italic margin-top-1">{{ article.caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+    {% if article.kind == 'event' and article.summaryBox.items.size > 0 %}
+      <div class="usa-summary-box margin-bottom-4" role="region" aria-labelledby="summary-box-{{ article.slug | escape }}"><div class="usa-summary-box__body"><h4 class="usa-summary-box__heading" id="summary-box-{{ article.slug | escape }}">{{ article.summaryBox.heading | default: 'Event details' | escape }}</h4><div class="usa-summary-box__text"><ul class="usa-list">{% for row in article.summaryBox.items %}<li><strong>{{ row.label | escape }}:</strong> {% if row.link %}<a class="usa-summary-box__link" href="{{ row.link | escape }}">{{ row.value | escape }}</a>{% else %}{{ row.value | escape }}{% endif %}</li>{% endfor %}</ul></div></div></div>
+    {% endif %}
+    <div class="{% if article.kind == 'event' %}usa-prose {% endif %}maxw-72 margin-bottom-4"><p{% if article.kind == 'news' %} class="text-gray-50"{% endif %}><time datetime="{{ article.date | escape }}">{{ article.dateText | escape }}</time></p>
+      {% if article.kind == 'news' and article.author and article.author != '' %}<p class="text-bold">By {{ article.author | escape }}</p>{% endif %}
+      {% if article.markdown != '' %}{% if article.kind == 'event' %}<div class="event-body-block">{{ article.markdown | markdownify }}</div>{% else %}<div class="news-body-block usa-prose">{{ article.markdown | newsMarkdown }}</div>{% endif %}{% endif %}
+    </div>
+    {% if article.topics.size > 0 %}<ul class="usa-list usa-list--unstyled margin-top-4 content-tags" aria-label="Topics">{% for tag in article.topics %}<li class="usa-tag margin-bottom-1">{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  {% if article.related.size > 0 %}<aside class="tablet:grid-col-3 related-links-sidebar" aria-label="Related News &amp; Events"><h2 class="font-sans-lg margin-y-2">Related News &amp; Events</h2><ul class="usa-collection usa-collection--condensed">{% for related in article.related %}<li class="usa-collection__item"><div class="usa-collection__body"><h4 class="usa-collection__heading"><a class="usa-link" href="{{ related.href | escape }}">{{ related.title | escape }}</a></h4>{% if related.dateText != '' or related.author %}<ul class="usa-collection__meta" aria-label="More information">{% if related.author %}<li class="usa-collection__meta-item">By {{ related.author | escape }}</li>{% endif %}{% if related.dateText != '' %}<li class="usa-collection__meta-item">{% if related.date %}<time datetime="{{ related.date | escape }}">{{ related.dateText | escape }}</time>{% else %}{{ related.dateText | escape }}{% endif %}</li>{% endif %}</ul>{% endif %}</div></li>{% endfor %}</ul></aside>{% endif %}
+  </div><p class="margin-top-4"><a href="/news-events/" class="usa-link">← Go back to all News and Events</a></p></article>
+</main>

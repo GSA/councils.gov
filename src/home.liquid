@@ -1,0 +1,24 @@
+---
+layout: layouts/base.html
+permalink: /
+currentPage: home
+eleventyComputed:
+  image: "{{ heroPath }}"
+  title: "{{ site.home.title | default: 'Councils.gov - Home' }}"
+---
+<main id="main-content" class="home-page">
+  <section class="usa-hero usa-hero--hero-img" aria-label="Introduction">
+    <img src="{{ heroPath }}" alt="" width="1900" height="1267" fetchpriority="high" loading="eager" decoding="async" class="usa-hero__bg-img">
+    <div class="grid-container"><div class="usa-hero__callout"><h1 class="usa-hero__heading">{{ site.home.heroHeading | default: 'Welcome to the new Councils.gov!' | escape }}</h1>{% if site.home.heroText %}<p>{{ site.home.heroText | escape }}</p>{% endif %}</div></div>
+  </section>
+  <section class="usa-section councils-section" style="--councils-waves-url:url({{ '/assets/img/backgrounds/waves_2.svg' | deploymentUrl }})">
+    <div class="grid-container">
+      <div class="grid-row grid-gap padding-bottom-2"><div class="tablet:grid-col-10 tablet:grid-offset-1 text-center">{% if site.home.introText %}<p class="font-serif-sm tablet:font-serif-24 margin-top-0">{{ site.home.introText | escape }}</p>{% endif %}</div></div>
+      <hr>
+      <div class="councils-grid padding-y-4">
+        {% for council in site.councils %}{% include "partials/home-card.html" %}{% endfor %}
+      </div>
+    </div>
+    {% include "partials/return-to-top.html" %}
+  </section>
+</main>

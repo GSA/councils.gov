@@ -1,0 +1,30 @@
+<div class="usa-overlay"></div>
+<header class="usa-header usa-header--basic">
+  <div class="usa-nav-container">
+    <div class="usa-navbar">
+      <div class="usa-logo"><em class="usa-logo__text"><a href="/" aria-label="Federal Executive Councils Home">Federal Executive Councils</a></em></div>
+      <button type="button" class="usa-menu-btn">Menu</button>
+    </div>
+    <nav aria-label="Primary navigation" class="usa-nav">
+      <button type="button" class="usa-nav__close"><img src="/assets/img/usa-icons/close.svg" role="img" alt="Close"></button>
+      <ul class="usa-nav__primary usa-accordion margin-right-2">
+        <li class="usa-nav__primary-item">
+          <button type="button" class="usa-accordion__button usa-nav__link" aria-expanded="false" aria-controls="councils-menu"><span>Councils</span></button>
+          <ul id="councils-menu" class="usa-nav__submenu">
+            {% for council in site.councils %}<li class="usa-nav__submenu-item"><a href="{{ council.href | escape }}"{% if council.isExternal %} class="usa-link usa-link--external" target="_blank" rel="noreferrer noopener"{% endif %}><span>{{ council.acronym | escape }}</span>{% if council.isExternal %}<span class="usa-sr-only"> (opens in a new tab)</span>{% endif %}</a></li>{% endfor %}
+          </ul>
+        </li>
+        <li class="usa-nav__primary-item"><a class="usa-nav__link {% if currentPage == 'news-events' %}usa-current{% endif %}" href="/news-events/"><span>News &amp; Events</span></a></li>
+        <li class="usa-nav__primary-item"><a class="usa-nav__link {% if currentPage == 'resources' %}usa-current{% endif %}" href="/resources/"><span>Resources</span></a></li>
+      </ul>
+      <section aria-label="Search component">
+        <form id="search_form" class="usa-search usa-search--small" role="search" action="/search/" method="get" accept-charset="UTF-8">
+          <input type="hidden" name="affiliate" value="{{ site.affiliate | escape }}" autocomplete="off">
+          <label class="usa-sr-only" for="search-field">Search</label>
+          <input class="usa-input usagov-search-autocomplete" id="search-field" type="search" name="q" placeholder="Search" autocomplete="off">
+          <button class="usa-button" type="submit"><span class="usa-sr-only">Search</span><svg class="usa-icon" aria-hidden="true" focusable="false" role="img" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+      </section>
+    </nav>
+  </div>
+</header>

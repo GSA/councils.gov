@@ -1,131 +1,80 @@
 # Councils.gov
 
-Static site for **Federal Executive Councils** ([councils.gov](https://www.councils.gov)), built with **Astro**, **USWDS**, and **React** for interactive pieces. Content is mostly Markdown under `src/content/` plus JSON/CSV data for listings.
+Static site for **Federal Executive Councils**, built with **Eleventy**, the
+Studio preset, **USWDS**, and plain JavaScript. The owner approved the local
+Eleventy cutover and removal of unused Astro source/tooling. Nothing has been
+committed, pushed, or deployed as part of that work.
 
-## Requirements
+See [migration status](docs/migration.md), [site guidance](docs/agents.site.md),
+and [cutover checks](docs/cutover-plan.md). Visual and owner-assisted CMS/
+integration acceptance remain open. Accessibility acceptance is owner-deferred
+until after cutover, not completed.
 
-- **Node.js 22.19.0 or newer**
-- **npm**
+## Requirements and commands
 
-## Scripts
+- Node.js **22.19.0 or newer**
+- npm **10.8.2**, the verified clean-install path
 
 | Command | Description |
-|--------|-------------|
-| `npm install` | Install dependencies |
-| `npm run dev` / `npm start` | Local dev server |
-| `npm run build` | Production build → `_site/` |
-| `npm run preview` | Preview the production build |
-| `npm run federalist` | Same as `build` (Cloud.gov Pages / Federalist) |
+| --- | --- |
+| `npm ci` | Install the reviewed lockfile |
+| `npm run dev` / `npm start` | Eleventy development server |
+| `npm run build` / `npm run pages` | Production build into `_site/` |
+| `npm run preview` | Preview `_site/` locally |
+| `npm test` | Unit/contract tests, not full migration acceptance |
+| `npm run test:browser` | Browser interaction smoke tests |
+| `npm run test:cms` | CMS DOM round-trip contracts |
+| `npm run test:cms-startup` | Installed Decap startup |
+| `npm run test:cms-save` | Isolated in-memory CMS saves; no production publishing |
 
-## Technologies
+Explicit `build:eleventy`, `dev:eleventy`, and `preview:eleventy` aliases remain.
+For installed Chrome, set `PLAYWRIGHT_CHANNEL=chrome` when running browser tests;
+otherwise provision the matching Playwright browser.
 
-| Layer | Stack |
-|-------|--------|
-| Framework | [Astro](https://astro.build/) 7.x (static output, `outDir: _site`) |
-| UI system | [USWDS](https://designsystem.digital.gov/) 3.x (`@uswds/uswds`) |
-| Interactivity | [React](https://react.dev/) 18 (`@astrojs/react`) — filter UIs, search, pagination |
-| Styles | [Sass](https://sass-lang.com/) (`global.scss`), CSS variables (`variables.css`, `fonts.css`) |
-| Content | Astro Content Collections (`content.config.ts`), Markdown frontmatter |
-| Data | JSON (`src/data/`), CSV (e.g. resources), [PapaParse](https://www.papaparse.com/), [gray-matter](https://github.com/jonschlinkert/gray-matter), [marked](https://marked.js.org/) |
-| SEO | [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/) |
-| CMS (optional) | [Decap CMS](https://decapcms.org/) config at `public/admin/config.yml` |
+## Structure
 
-## Configuration highlights
+- `eleventy.config.js`: preset configuration, content loading and routing.
+- `asset.config.js`: JavaScript/Sass build through the preset CLI.
+- `src/_includes/layouts/`: Liquid layouts.
+- `src/_includes/partials/`: reusable banner, header, footer, metadata, cards,
+  navigation and other template components.
+- `src/*.liquid`, `src/*.11ty.js`: page templates, generated routes and sitemaps.
+- `src/lib/`: content/data loading and compatibility hero generation.
+- `js/`: browser interactions, filters, pagination, search and CMS registration.
+- `styles/`, `src/styles/`: active USWDS/site styling.
+- `src/content/`: CMS-managed Markdown; see [CONTENT.md](CONTENT.md).
+- `src/data/`: CMS-managed JSON datasets and preserved CSV sources.
+- `public/`: static media, documents and Decap configuration/assets.
+- `tools/migration/`, `test/migration/`: retained regression/comparison tools.
 
-- **`astro.config.mjs`**
-  - `site`: `https://www.councils.gov`
-  - `trailingSlash: "always"`
-  - **`base`**: defaults to `/`; set **`BASEURL`** env var for subdirectory deploys (e.g. preview URLs)
-  - **Redirects**: legacy `/councils/{slug}/…` routes → `/{slug}/…` (generated from folders in `src/content/councils/`)
-- **`import.meta.env.BASE_URL`**: used in layouts and components for asset and link paths
+Astro pages, components, layouts, TypeScript helpers/configuration and direct
+Astro/React dependencies have been removed. Decap still requires React
+transitively; it is not a site React implementation.
 
-## Project structure
+## Routes and content
 
-```
-/
-├── public/                    # Static assets (copied as-is to _site/)
-│   ├── admin/config.yml       # Decap CMS (if used)
-│   ├── assets/img/            # Logos, backgrounds, leaders, members, icons, etc.
-│   ├── img/usa-icons/         # USWDS icon set (and related)
-│   └── favicon.svg
-├── src/
-│   ├── assets/img/            # Images processed by Astro (e.g. hero WebP)
-│   ├── components/            # Astro + React
-│   │   ├── USWDS*.astro       # Banner, header, footer, identifier
-│   │   ├── FilterPanel.tsx    # Shared filters + filter pills
-│   │   ├── ResourceFilter.tsx
-│   │   ├── NewsFilter.tsx
-│   │   ├── SearchResults.tsx
-│   │   ├── Pagination.tsx
-│   │   ├── filters.ts         # Filter logic shared by Resource/News
-│   │   └── …
-│   ├── content/               # Astro collections (see content.config.ts)
-│   │   ├── councils/{slug}/   # Per council: about.md, members-leaders.md
-│   │   └── pages/home.md      # Home hero + intro frontmatter
-│   ├── data/                  # JSON listings, nav, councilsData.ts, csv/
-│   ├── layouts/
-│   │   ├── BaseLayout.astro   # Site chrome, USWDS CSS, global styles
-│   │   └── CouncilLayout.astro
-│   ├── pages/                 # File-based routing
-│   │   ├── index.astro        # Home
-│   │   ├── resources.astro
-│   │   ├── news-events.astro
-│   │   ├── news-events/news/[slug].astro
-│   │   ├── news-events/events/[slug].astro
-│   │   ├── search/index.astro
-│   │   ├── admin/index.astro
-│   │   └── [council]/
-│   │       ├── index.astro           # About
-│   │       └── members-leaders.astro
-│   ├── styles/
-│   │   ├── global.scss
-│   │   ├── variables.css
-│   │   └── fonts.css
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-├── CONTENT.md                 # Detailed guide for council Markdown content
-├── STYLES_RESTORE_GUIDE.md    # Optional SCSS restoration notes
-└── STYLES_CLEANUP_GUIDE.md    # Duplicate-removal reference (mostly applied)
-```
+| URL | Source |
+| --- | --- |
+| `/` | `src/home.liquid`, `src/content/pages/home.md` |
+| `/{council}/`, `/{council}/members-leaders/` | `src/council.liquid`, council Markdown, `src/lib/council-pages.js` |
+| `/resources/`, `/news-events/` | `src/listing.liquid`, JSON datasets |
+| `/news-events/news/{slug}/`, `/news-events/events/{slug}/` | `src/article.liquid`, `src/lib/filter-pages.js` |
+| `/search/` | `src/search.liquid`, `js/search.js` |
+| `/admin/` | `src/admin.liquid`, `public/admin/config.yml` |
 
-## Routing (summary)
+Legacy council URLs redirect via `src/redirects.11ty.js`. Hero URLs under
+`/_astro/` are intentionally preserved by Eleventy; do not remove them because
+their names reference the old framework.
 
-| URL pattern | Source |
-|-------------|--------|
-| `/` | `src/pages/index.astro` |
-| `/{council}/` | `src/pages/[council]/index.astro` + `src/content/councils/{council}/about.md` |
-| `/{council}/members-leaders/` | `src/pages/[council]/members-leaders.astro` + `members-leaders.md` |
-| `/resources/` | `src/pages/resources.astro` + `src/data/resources.json` (and related CSV) |
-| `/news-events/` | `src/pages/news-events.astro` + `src/data/news.json` |
-| `/news-events/news/{slug}/`, `/news-events/events/{slug}/` | Dynamic routes under `news-events/` |
-| `/search/` | `src/pages/search/index.astro` |
+## Deployment and rollback
 
-Legacy `/councils/{slug}/…` URLs redirect via `astro.config.mjs`.
+Output remains `_site/`; canonical origin remains `https://www.councils.gov`.
+Cloud.gov Pages' entry point is `npm run pages`; actual platform settings still
+require owner verification. Set `BASEURL` for a pathname-prefix deployment.
+Do not build root/prefix concurrently into `_site/` or publish private
+`.migration/` evidence. A local command switch is not a production deployment.
 
-## Content & data
-
-- **Council copy & leadership lists**: Markdown in `src/content/councils/<slug>/` — see **`CONTENT.md`** for frontmatter and conventions.
-- **Home**: `src/content/pages/home.md` (frontmatter for hero/intro).
-- **Resources / news**: Primarily `src/data/*.json`; resources may be synced from `src/data/csv/`.
-- **Navigation / council registry**: `src/data/councils.json`, `councilsData.ts`, `navCouncils.ts`.
-
-## React usage
-
-Interactive islands use `client:load` (or similar) where needed:
-
-- Resource and news/event filtering (`ResourceFilter`, `NewsFilter`, `FilterPanel`)
-- Site search results (`SearchResults`)
-- Pagination (`Pagination`)
-- USWDS client init where required (`USWDSInit.tsx`)
-
-## Deploy
-
-- **Build output**: `_site/` (not `dist/`)
-- **Cloud.gov Pages**: `npm run pages` runs the standard build
-- Set **`BASEURL`** when the site is not served from domain root
-
-## Docs in repo
-
-- **`CONTENT.md`** — Adding councils, about/members-leaders Markdown, frontmatter
-- **`STYLES_RESTORE_GUIDE.md`** / **`STYLES_CLEANUP_GUIDE.md`** — Historical SCSS cleanup (optional reference)
+Rollback uses the baseline commit and original lockfile in a **separate clean
+checkout**, not retained Astro dependencies or destructive resets here. Reconcile
+later content edits before deploying older source. See
+[the cutover plan](docs/cutover-plan.md) for checks and owner-executed procedures.
