@@ -1,0 +1,8 @@
+<footer class="usa-footer">
+  <div class="usa-footer__primary-section"><div class="grid-container footer-grid-container padding-y-2">
+    <nav class="usa-footer__nav" aria-label="Pre-footer links">
+      <h3 class="footer-councils-heading padding-bottom-2">Quick links</h3>
+      <ul class="footer-quick-links">{% for council in site.councils %}<li><a href="{{ council.href | escape }}" class="footer-quick-link{% if council.isExternal %} footer-quick-link--external{% endif %}"{% if council.isExternal %} target="_blank" rel="noreferrer noopener"{% endif %}>{{ council.councilName | escape }}{% if council.isExternal %}<span class="usa-sr-only"> (opens in a new tab)</span>{% endif %}</a></li>{% endfor %}</ul>
+    </nav>
+  </div></div>
+</footer>

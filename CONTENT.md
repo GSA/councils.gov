@@ -1,5 +1,23 @@
 # Content Management Guide
 
+## Migration preservation contract
+
+The in-progress Eleventy migration must keep existing authored files and CMS
+schemas unchanged. `public/admin/config.yml` is authoritative for editor fields
+and save destinations; examples below are explanatory, not a replacement schema.
+Keep `src/content/` Markdown and `src/data/` JSON in place. Resources currently
+render from `src/data/resources.json`; do not import CSV as a migration step.
+Directory slugs and authored council metadata are distinct, notably for CHCO.
+
+Keep existing news/event slugs, IDs, optional/unknown fields, list order, and
+relations. Preserve the existing title-derived slug preSave behavior for future
+CMS saves without rewriting current records during migration. Keep captioned
+images and Councils.gov cards in their current saved HTML-comment block format;
+do not convert them to preset YAML card blocks. Media remains in
+`public/assets/img` with `/assets/img` public URLs; documents retain `/docs` URLs.
+CMS verification must use isolated fixtures/local backend, never production
+publishing. See [migration status](docs/migration.md) for checks still pending.
+
 This site uses markdown files for easy content updates. All council pages are templated and pull content from markdown files.
 
 ## Directory Structure
@@ -115,7 +133,7 @@ membersIntro: The CIOC includes representatives...
 
 ## Editing Content
 
-Simply edit the markdown files in `src/content/councils/[council-slug]/` and the changes will be reflected on the site. No need to edit `.astro` files for content changes.
+Simply edit the markdown files in `src/content/councils/[council-slug]/` and the changes will be reflected on the site. No need to edit Eleventy templates for content changes.
 
 ## Images
 

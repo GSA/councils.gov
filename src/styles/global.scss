@@ -1,4 +1,5 @@
 $breakpoint-mobile: 30rem;
+$site-icon-path: "/assets/img/usa-icons" !default;
 $breakpoint-tablet: 40rem;
 $breakpoint-desktop: 63.99rem;
 $breakpoint-desktop-lg: 75rem;
@@ -482,8 +483,8 @@ footer.usa-footer .footer-grid-container,
     width: 1.75ex;
     height: 1.75ex;
     background-color: currentColor;
-    -webkit-mask-image: url("/assets/img/usa-icons/launch.svg");
-    mask-image: url("/assets/img/usa-icons/launch.svg");
+    -webkit-mask-image: url("#{$site-icon-path}/launch.svg");
+    mask-image: url("#{$site-icon-path}/launch.svg");
     -webkit-mask-position: center center;
     mask-position: center center;
     -webkit-mask-repeat: no-repeat;
@@ -617,8 +618,8 @@ footer.usa-footer .footer-grid-container,
         width: 1.75ex;
         height: 1.75ex;
         background-color: currentColor;
-        -webkit-mask-image: url("/assets/img/usa-icons/launch.svg");
-        mask-image: url("/assets/img/usa-icons/launch.svg");
+        -webkit-mask-image: url("#{$site-icon-path}/launch.svg");
+        mask-image: url("#{$site-icon-path}/launch.svg");
         -webkit-mask-position: center center;
         mask-position: center center;
         -webkit-mask-repeat: no-repeat;
@@ -1185,8 +1186,8 @@ footer.usa-footer .footer-grid-container,
     content: "";
     display: block;
     height: 1.5rem;
-    -webkit-mask-image: url("/assets/img/usa-icons/close.svg");
-    mask-image: url("/assets/img/usa-icons/close.svg");
+    -webkit-mask-image: url("#{$site-icon-path}/close.svg");
+    mask-image: url("#{$site-icon-path}/close.svg");
     -webkit-mask-position: center center;
     mask-position: center center;
     -webkit-mask-repeat: no-repeat;
@@ -1763,14 +1764,14 @@ footer.usa-footer .footer-grid-container,
       background-color: transparent;
       color: var(--color-ink);
       border-top: 1px solid var(--color-ink);
-      background-image: url("/assets/img/usa-icons/expand%20arrow.svg");
+      background-image: url("#{$site-icon-path}/expand%20arrow.svg");
       background-size: 1.25rem;
       background-position: right 0 center;
       background-repeat: no-repeat;
       padding: 1rem 0;
 
       &[aria-expanded="true"] {
-        background-image: url("/assets/img/usa-icons/collapse%20arrow.svg");
+        background-image: url("#{$site-icon-path}/collapse%20arrow.svg");
       }
     }
     .usa-checkbox {

@@ -1,0 +1,5 @@
+<div class="usa-card"><div class="usa-card__container">
+  {% if person.image and person.image != '' %}<div class="usa-card__media"><div class="usa-card__img"><img src="{{ person.image | escape }}" alt="" loading="lazy" decoding="async"></div></div>{% endif %}
+  <div class="usa-card__body"><h3>{{ person.heading | escape }}</h3>{% if person.subtext != '' %}<p class="margin-0">{{ person.subtext | escape }}</p>{% endif %}</div>
+  {% if person.url and person.url != '' %}<div class="usa-card__footer"><a href="{{ person.url | escape }}" class="usa-link usa-link--external" target="_blank" rel="noreferrer noopener">View Agency Webpage<span class="usa-sr-only"> (opens in a new tab)</span></a></div>{% endif %}
+</div></div>

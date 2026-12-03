@@ -114,10 +114,15 @@
 ${indentLines(renderFullContentMarkdownToHtml(card.fullContent), 10)}
       </div>`
       : "";
-    const bodyMarkup = card.description
+    // Full content must exist for its toggle even when the optional description
+    // is empty. Keep the existing wrapper/serialization for populated cards.
+    const descriptionMarkup = card.description
+      ? `        <p class="usa-card__description">${escapeHtml(card.description)}</p>`
+      : "";
+    const bodyMarkup = card.description || card.fullContent
       ? `
       <div class="usa-card__body${card.fullContent ? " order-1" : ""}">
-        <p class="usa-card__description">${escapeHtml(card.description)}</p>${fullContentMarkup}
+${descriptionMarkup}${fullContentMarkup}
       </div>`
       : "";
     const footerMarkup = card.fullContent

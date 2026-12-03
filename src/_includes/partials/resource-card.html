@@ -1,0 +1,5 @@
+<div class="tablet:grid-col-6 desktop:grid-col-4" data-result-index="{{ forloop.index0 }}"><a href="{{ item.href | escape }}" class="usa-card display-block text-no-underline resource-card-link resource-card-link--bordered" target="_blank" rel="noreferrer noopener" aria-label="{{ item.title | escape }} (opens in new tab)"><div class="usa-card__container">
+<header class="usa-card__header"><h3 class="usa-card__heading">{{ item.title | escape }}<span class="usa-sr-only"> (opens in a new tab)</span></h3><div class="resource-date margin-top-1">{{ item.dateText | escape }}</div></header>
+<div class="usa-card__body"><div class="content-tags">{% for tag in item.councils %}<span class="usa-tag">{{ tag | escape }}</span>{% endfor %}{% for tag in item.types %}<span class="usa-tag resource-tag--type">{{ tag | escape }}</span>{% endfor %}{% for tag in item.focusAreas %}<span class="usa-tag">{{ tag | escape }}</span>{% endfor %}</div></div>
+<div class="usa-card__footer"><span class="usa-link usa-link--external font-sans-sm">View resource</span></div>
+</div></a></div>

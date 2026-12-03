@@ -1,0 +1,7 @@
+<a href="{{ council.href | escape }}" class="usa-card display-block text-no-underline margin-0"{% if council.isExternal %} target="_blank" rel="noreferrer noopener"{% else %} aria-label="About {{ council.councilName | escape }} ({{ council.acronym | escape }})"{% endif %}>
+  <div class="usa-card__container">
+    <div class="usa-card__media"><div class="usa-card__img"><img src="{{ council.logo | escape }}" alt="" class="{{ council.logoClass | escape }}"></div></div>
+    <header class="usa-card__header text-center padding-top-1"><h2 class="usa-card__heading">{{ council.councilName | escape }} ({{ council.acronym | escape }})</h2></header>
+    <div class="usa-card__footer text-center margin-top-2 margin-bottom-1"><span class="usa-button{% if council.isExternal %} councils-grid__cta--external{% endif %}">About {{ council.acronym | escape }}{% if council.isExternal %}<span class="usa-sr-only"> (opens in a new tab)</span>{% endif %}</span></div>
+  </div>
+</a>

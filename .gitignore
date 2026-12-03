@@ -3,6 +3,10 @@ dist/
 .output/
 _site/
 
+# Local migration evidence may include bundled public API configuration.
+# Never publish or commit baseline output, browser traces, or screenshots.
+.migration/
+
 # generated types
 .astro/
 
@@ -25,4 +29,3 @@ pnpm-debug.log*
 # IDE
 .vscode/
 .idea/
-

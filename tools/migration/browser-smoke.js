@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { serveStatic } from './static-server.js';
+
+const prefix = (process.env.BASEURL || '').replace(/\/+$/, '');
+const server = await serveStatic('_site', prefix || '/');
+const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'en-US', timezoneId: 'UTC' });
+const errors = [];
+const page = await context.newPage();
+page.on('pageerror', (error) => errors.push(error.name));
+await context.route(/https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|dap\.digitalgov\.gov|search\.usa\.gov)\//, (route) => route.fulfill({ body: '', contentType: 'application/javascript' }));
+const calls = [];
+await context.route('https://api.gsa.gov/**', (route) => {
+  const params = new URL(route.request().url()).searchParams;
+  calls.push({ affiliate: params.get('affiliate'), offset: params.get('offset'), position: params.get('position') });
+  const offset = Number(params.get('offset') || 0);
+  return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ web: { total: 45, results: Array.from({ length: Math.min(20, 45 - offset) }, (_, index) => ({ title: `Council ${offset + index + 1}`, url: `${server.origin}${prefix}/cdoc/`, snippet: '<unsafe> \uE000highlight\uE001' })) } }) });
+});
+try {
+  await page.goto(`${server.origin}${prefix}/resources/`);
+  await page.locator('[data-filter-sidebar]').waitFor({ state: 'visible' });
+  assert.equal(await page.locator('[data-result-index]:visible').count(), 12);
+  await page.getByRole('button', { name: 'Page 2', exact: true }).click();
+  assert.match(await page.locator('[data-results-status]').textContent(), /Showing 13 to 24/);
+  await page.locator('#filter-councils label').first().click();
+  assert.equal(await page.locator('.filter-pill').count(), 1);
+  assert.equal(await page.locator('.filter-pill.usa-tag .filter-pill__label').count(), 1);
+  assert.equal(await page.locator('.filter-pill__icon').evaluate((image) => image.complete && image.naturalWidth > 0), true);
+  await page.getByRole('button', { name: 'Reset filters', exact: true }).click();
+  assert.equal(await page.locator('[data-result-index]:visible').count(), 12);
+  await page.goto(`${server.origin}${prefix}/resources/?council=CAIOC`);
+  await page.locator('.filter-pill').waitFor();
+  assert.match(await page.locator('.filter-pill').textContent(), /CSIOC/);
+  await page.goto(`${server.origin}${prefix}/news-events/`);
+  await page.locator('[data-filter-sidebar]').waitFor({ state: 'visible' });
+  assert.equal(await page.locator('[data-pagination]').isVisible(), false);
+  await page.goto(`${server.origin}${prefix}/cioc/`);
+  const buttons = page.locator('[data-card-accordion-button]');
+  assert.ok(await buttons.count() > 1);
+  await buttons.nth(1).click();
+  assert.equal(await buttons.nth(1).getAttribute('aria-expanded'), 'true');
+  const content = await buttons.nth(1).getAttribute('aria-controls');
+  assert.equal(await page.locator(`[id="${content}"]`).isVisible(), true);
+  await buttons.first().click();
+  assert.equal(await buttons.nth(1).getAttribute('aria-expanded'), 'false');
+  await page.goto(`${server.origin}${prefix}/search/?q=council`);
+  await page.getByRole('heading', { name: 'Results for “council”' }).waitFor();
+  assert.equal(await page.locator('.usa-collection__item').count(), 20);
+  assert.equal(await page.locator('.usa-pagination.flex-justify-start').count(), 1);
+  assert.equal(await page.locator('.usa-pagination__arrow svg.usa-icon').count(), 2);
+  assert.equal(await page.locator('.usa-pagination__link-text').count(), 2);
+  assert.equal(await page.locator('.bg-yellow').count(), 20);
+  assert.equal(await page.locator('unsafe').count(), 0);
+  await page.getByRole('button', { name: 'Page 2', exact: true }).click();
+  await page.getByRole('link', { name: 'Council 21', exact: true }).waitFor();
+  await page.goBack();
+  await page.getByRole('link', { name: 'Council 1', exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Council 1', exact: true }).click();
+  assert.ok(calls.some((call) => call.offset === '20'));
+  assert.ok(calls.some((call) => call.position === '1'));
+  assert.ok(calls.every((call) => call.affiliate === 'councils-gov'));
+  assert.deepEqual(errors, []);
+  console.log('Browser smoke passed: pagination, filtering/reset, CAIOC alias, card exclusivity, Search.gov highlighting/history/click affiliation, no site JS errors.');
+} finally {
+  await browser.close();
+  await server.close();
+}

@@ -1,0 +1,23 @@
+---
+layout: layouts/base.html
+pagination:
+  data: councilPages
+  size: 1
+  alias: councilPage
+eleventyComputed:
+  permalink: "{{ councilPage.permalink }}"
+  title: "{{ councilPage.title }}"
+  image: "{{ councilPage.image }}"
+  currentPage: "{{ councilPage.currentPage }}"
+---
+<main id="main-content">
+  {% include "partials/breadcrumbs.html" %}
+  {% include "partials/council-hero.html" %}
+  <div class="usa-section"><div class="grid-container"><div class="grid-row grid-gap sidebar-layout">
+    <aside class="sidebar-layout__sidebar">{% include "partials/sidenav.html" %}</aside>
+    <div class="sidebar-layout__main">
+      {% if councilPage.currentPage == 'about' %}<div>{{ councilPage.body | aboutMarkdown }}</div>{% else %}{% include "partials/people.html" %}{% endif %}
+    </div>
+  </div></div></div>
+  {% include "partials/return-to-top.html" %}
+</main>

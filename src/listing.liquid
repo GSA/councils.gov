@@ -1,0 +1,32 @@
+---
+layout: layouts/base.html
+pagination:
+  data: listingPages
+  size: 1
+  alias: listing
+eleventyComputed:
+  permalink: "{{ listing.permalink }}"
+  title: "{{ listing.title }}"
+  currentPage: "{{ listing.kind | replace: 'news', 'news-events' }}"
+---
+<main id="main-content" class="filter-page-main">
+  <section class="usa-hero resources-hero" aria-label="{{ listing.heading | escape }}" style="--hero-waves-url:url({{ '/assets/img/backgrounds/waves_2.svg' | deploymentUrl }})"><div class="grid-container"><h1>{{ listing.heading | escape }}</h1><p class="usa-intro font-md margin-top-2 margin-bottom-1">{{ listing.intro | escape }}</p></div></section>
+  <section class="grid-container usa-section">
+    <div class="grid-row grid-gap sidebar-layout" data-listing="{{ listing.kind }}" data-page-size="{{ listing.pageSize }}" data-filter-close-icon="{{ '/assets/img/usa-icons/close.svg' | deploymentUrl }}">
+      <aside class="sidebar-layout__sidebar" role="region" aria-label="{% if listing.kind == 'resources' %}Filter resources by council, focus area, type, and year{% else %}Filter news and events by council and year{% endif %}" hidden data-filter-sidebar></aside>
+      <div class="sidebar-layout__main" role="region" aria-label="Filter results" tabindex="-1" data-results>
+        <p class="font-sans-sm text-bold margin-top-0 margin-bottom-2" aria-live="polite" aria-atomic="true" role="status" data-results-status>Showing all {{ listing.items.size }} {% if listing.kind == 'resources' %}resources{% else %}results{% endif %}</p>
+        <div role="group" aria-label="Active filters" class="filter-pills filter-pills--empty" data-filter-pills></div>
+        <noscript><p>All results are shown below. Enable JavaScript to filter and paginate.</p></noscript>
+        <div {% if listing.kind == 'resources' %}class="grid-row grid-gap resource-cards-grid"{% endif %} data-result-list>
+          {% if listing.kind == 'resources' %}{% for item in listing.items %}{% include "partials/resource-card.html" %}{% endfor %}{% else %}<ul class="usa-collection">{% for item in listing.items %}{% include "partials/news-list-item.html" %}{% endfor %}</ul>{% endif %}
+          {% if listing.kind == 'resources' %}<div class="tablet:grid-col-12 margin-top-0 display-flex flex-justify-center" data-pagination hidden></div>{% endif %}
+        </div>
+        <p class="usa-intro" data-empty-results hidden>{% if listing.kind == 'resources' %}No resources match the selected filters.{% else %}No news or events match the selected filters.{% endif %}</p>
+        {% if listing.kind != 'resources' %}<div class="margin-top-4" data-pagination hidden></div>{% endif %}
+      </div>
+      <script type="application/json" data-listing-data>{{ listing.items | jsonScript }}</script>
+    </div>
+  </section>
+  {% include "partials/return-to-top.html" %}
+</main>

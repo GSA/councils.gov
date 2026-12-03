@@ -1,0 +1,26 @@
+{% assign fullTitle = title | default: site.title %}
+{% if fullTitle != site.title %}{% assign fullTitle = fullTitle | append: ' | ' | append: site.title %}{% endif %}
+{% assign canonicalPath = page.url | deploymentUrl %}
+{% assign canonical = site.origin | append: canonicalPath %}
+{% assign imagePath = image | default: '/assets/img/og-image.png' %}
+{% unless imagePath contains '://' %}{% assign imagePath = imagePath | deploymentUrl | prepend: site.origin %}{% endunless %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="generator" content="Eleventy">
+<title>{{ fullTitle | escape }}</title>
+<meta name="description" content="{{ description | default: site.description | escape }}">
+{% if noIndex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta property="og:title" content="{{ fullTitle | escape }}">
+<meta property="og:description" content="{{ description | default: site.description | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ canonical | escape }}">
+<meta property="og:image" content="{{ imagePath | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ fullTitle | escape }}">
+<meta name="twitter:description" content="{{ description | default: site.description | escape }}">
+<meta name="twitter:image" content="{{ imagePath | escape }}">
+<link rel="canonical" href="{{ canonical | escape }}">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="HandheldFriendly" content="True">
+<meta name="MobileOptimized" content="320">
