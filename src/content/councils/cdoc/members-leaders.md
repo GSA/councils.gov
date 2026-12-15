@@ -34,11 +34,11 @@ leaders:
     agency: U.S. Department of Agriculture
     image: /assets/img/leaders/ca_headshots-seals.png
     imageAlt: Christopher Alvares
-  - name: Dominic Mancini
+  - name: Stu Levenbach
     title: Administrator, Office of Information and Regulatory Affairs (or designee)
     agency: Office of Management and Budget
-    image: /assets/img/leaders/dm_headshots-seals.png
-    imageAlt: Dominic Mancini
+    image: /assets/img/leaders/stu-levenbach-circle-headshot-1-.jpg
+    imageAlt: Stu Levenbach
   - name: Thomas Flagg
     title: Deputy Federal Chief Information Officer, Office of the Federal Chief
       Information Officer (OFCIO)
