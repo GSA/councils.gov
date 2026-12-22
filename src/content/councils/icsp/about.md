@@ -12,7 +12,7 @@ title: About ICSP
 ---
 ## About Us
 
-The [Interagency Council on Statistical Policy (ICSP)](https://statspolicy.gov/assets/files/ICSP%20Charter.pdf), led by the U.S. Chief Statistician, supports implementation of the U.S. Federal statistical system's vision to operate as a seamless system, working together to provide strategic vision and robust implementation in support of the statistical system's critical longstanding — and expanding — role for supporting evidence-based decision-making. For example, the ICSP sets strategic goals for modernizing the statistical system, as well as enhancing coordination and collaboration across the system, recognizing the efficiencies and advancements possible when taking advantage of the whole system's statistical infrastructure and expertise.
+The [Interagency Council on Statistical Policy (ICSP)](https://www.councils.gov/docs/icsp-charter_june-2026.pdf), led by the U.S. Chief Statistician, supports implementation of the U.S. Federal statistical system's vision to operate as a seamless system, working together to provide strategic vision and robust implementation in support of the statistical system's critical longstanding — and expanding — role for supporting evidence-based decision-making. For example, the ICSP sets strategic goals for modernizing the statistical system, as well as enhancing coordination and collaboration across the system, recognizing the efficiencies and advancements possible when taking advantage of the whole system's statistical infrastructure and expertise.
 
 **For more information about the U.S. Federal statistical system, see [StatsPolicy.gov](https://statspolicy.gov).**
 
